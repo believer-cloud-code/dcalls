@@ -8,6 +8,13 @@ export default defineConfig(({ mode }) => {
   loadEnv(mode, '.', '');
   return {
     plugins: [react(), tailwindcss()],
+
+    // Keep the Matrix WASM package out of Vite's dependency pre-bundling.
+    // Its wasm binary is loaded relative to import.meta.url by the package,
+    // and the optimizer currently rewrites that URL to a missing deps/pkg path.
+    optimizeDeps: {
+      exclude: ['@matrix-org/matrix-sdk-crypto-wasm'],
+    },
     base: './',
 
     resolve: {
